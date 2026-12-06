@@ -6,7 +6,7 @@ print("documents:", col.countDocuments());
 const comments = ["Excellent", "Passionnant", "Un peu long", "A relire", "Moyen", "Classique"];
 let ops = [];
 col.find({}, { title_id: 1 }).forEach(d => {
-  const n = Math.floor(Math.random() * 6);             
+  const n = Math.floor(Math.random() * 6);              
   const reviews = [];
   for (let i = 0; i < n; i++) {
     reviews.push({
@@ -24,5 +24,6 @@ if (ops.length) col.bulkWrite(ops);
 col.createIndex({ keywords: 1, year: -1 });
 col.createIndex({ "authors.name": 1 });
 col.createIndex({ "branches.branch_id": 1, "branches.available": 1 });
+
 col.createIndex({ name: "text" }, { language_override: "text_lang" });
 print("done, sample:"); printjson(col.findOne());
