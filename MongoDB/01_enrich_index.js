@@ -24,5 +24,5 @@ if (ops.length) col.bulkWrite(ops);
 col.createIndex({ keywords: 1, year: -1 });
 col.createIndex({ "authors.name": 1 });
 col.createIndex({ "branches.branch_id": 1, "branches.available": 1 });
-col.createIndex({ name: "text" });
+col.createIndex({ name: "text" }, { language_override: "text_lang" });
 print("done, sample:"); printjson(col.findOne());
