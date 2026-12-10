@@ -41,3 +41,8 @@ Get-Content MongoDB/queries.js -Raw | docker compose exec -T mongo mongosh libra
 Get-Content performance/07_perfmance.sql -Raw | docker compose exec -T postgres psql -U postgres | Tee-Object results_performance.txt
 Get-Content PostgreSQL/06_concurrency.sql -Raw | docker compose exec -T postgres psql -U postgres
 ```
+### Citus (optionnel)
+```
+docker compose --profile citus up -d citus
+Get-Content PostgreSQL/08_citus.sql -Raw | docker compose exec -T citus psql -U postgres
+```
